@@ -14,7 +14,7 @@ College Park, GA\
     *High School Diploma (Expected)*                              *College Park, GA*
     -------------------------------------------------------- ----------------------
 
-  -  GPA: 4.94 (Weighted) $|$ SAT: 1530
+  -  GPA: 4.94 (Weighted) $|$ SAT: 1550 (Superscore)
 
   -  National Honor Society (Randolph W. Thrower Chapter)
 
@@ -151,6 +151,16 @@ College Park, GA\
     Transformer architecture implemented from scratch in PyTorch,
     including a custom SentencePiece tokenizer, rotary positional
     embeddings (RoPE), and beam-search decoding
+
+- -------------------------------------------------------- ----------------------
+    **[Damage Claim Verification](https://github.com/Rishi-Jain-27/hackerrank-orchestrate-june26)** $|$ *Python, Claude*    June 2026
+    -------------------------------------------------------- ----------------------
+
+  -  Placed #32 of 1,773 in HackerRank Orchestrate
+
+  -  Used Claude to identify damage in photos of cars, laptops, and
+    packages. Wrote Python rules to classify each claim as
+    supported, contradicted, or inconclusive
 
 - -------------------------------------------------------- ----------------------
     **Hybrid RAG System** $|$ *LLM, RAG*                                    2026
