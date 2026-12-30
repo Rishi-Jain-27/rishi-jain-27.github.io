@@ -153,14 +153,18 @@ College Park, GA\
     embeddings (RoPE), and beam-search decoding
 
 - -------------------------------------------------------- ----------------------
-    **[Damage Claim Verification](https://github.com/Rishi-Jain-27/hackerrank-orchestrate-june26)** $|$ *Python, Claude*    June 2026
+    **[Damage Claim Verification](https://github.com/Rishi-Jain-27/hackerrank-orchestrate-june26)** $|$ *Python, Anthropic API*    June 2026
     -------------------------------------------------------- ----------------------
 
   -  Placed #32 of 1,773 in HackerRank Orchestrate
 
-  -  Used Claude to identify damage in photos of cars, laptops, and
-    packages. Wrote Python rules to classify each claim as
-    supported, contradicted, or inconclusive
+  -  Collaborated with AI coding agents to design a multimodal system
+    that analyzes damage claims using photographic evidence and
+    deterministic Python rules
+
+  -  Maintained a detailed understanding of the system’s architecture,
+    implementation, and design trade-offs throughout development,
+    earning a top score on the competition’s technical design assessment
 
 - -------------------------------------------------------- ----------------------
     **Hybrid RAG System** $|$ *LLM, RAG*                                    2026
