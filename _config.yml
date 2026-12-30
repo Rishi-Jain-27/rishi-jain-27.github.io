@@ -1,94 +1,33 @@
-# External plugins
-# See http://ixti.net/software/2013/01/28/using-jekyll-plugins-on-github-pages.html for making `jekyll archives` work.
+title: Rishi Jain
+subtitle: Welcome to my personal website
+description: Rishi Jain's personal website and blog.
+url: https://rishi-jain-27.github.io
+baseurl: ""
+
+email: 27rishijainpersonalemail@gmail.com
+github_url: https://github.com/rishi-jain-27
+linkedin_url: https://www.linkedin.com/in/rishi-jain-14a98a405/
+
 plugins:
   - jekyll-sitemap
   - jekyll-paginate
 
-exclude:
-  - "/vendor/"
-  - "source-material/"
-  - "CLAUDE.md"
-  - ".venv/"
-
-# Site settings
-title: Rishi Jain
-subtitle: "Welcome to my personal website"
-email: "27rishijainpersonalemail@gmail.com"
-name: Rishi Jain
-description: >
-  Rishi Jain's personal website and blog.
-# Base URL of site (i.e. /blog). It should always start with a slash,
-# and never end with a slash. Set it to a blank value if hosting at the
-# root of your server.
-baseurl: "" # the subpath of your site, e.g. /blog/
-url: "https://rishi-jain-27.github.io" # the base hostname & protocol for your site
-logo: "/assets/logo.png"
-
-# Build settings
-markdown: kramdown
-kramdown:
-  # MathJax v3 is loaded in _includes/head.html when a page sets `math: true`.
-  # Disable kramdown's built-in math handling so it leaves \( \) and \[ \]
-  # delimiters alone for MathJax to process.
-  math_engine: null
-
-inter_post_navigation: false
-highlightjs_theme: "monokai-sublime"
-
-# Pagination Settings
 paginate: 5
 paginate_path: "/page:num/"
 
-# Disqus comments
-# disqus_shortname: bencentra
+# MathJax handles equations on pages with math: true.
+kramdown:
+  math_engine: null
 
-# Google analytics
-# ga_tracking_id: "UA-XXXX-1"
+sass:
+  style: compressed
+  sourcemap: never
 
-# Category descriptions (for archive pages)
-descriptions: []
-
-# Social icons and sharing options
-#
-# Social settings are used in two places:
-# * In the footer, as links to your personal profiles
-# * After each blog post for sharing widgets
-#
-# Example:
-#
-# social:
-#   - name: Twitter                         # Name of the service
-#     icon: twitter                         # Font Awesome icon to use (minus fa- prefix)
-#     username: "@TheBenCentra"             # (User) Name to display in the footer link
-#     url: https://twitter.com/TheBenCentra # URL of your profile (leave blank to not display in footer)
-#     desc: Follow me on Twitter            # Description to display as link title, etc
-#     share: true                           # Include in the "Share" section of posts
-social:
-  - name: GitHub
-    icon: github
-    username: rishi-jain-27
-    url: https://github.com/rishi-jain-27
-    desc: Check out my GitHub
-    share: false
-
-  - name: LinkedIn
-    icon: linkedin
-    username: Rishi Jain
-    url: "https://www.linkedin.com/in/rishi-jain-14a98a405/"
-    desc: Connect with me on LinkedIn
-    share: false
-
-# Social sharing protocols
-# These are for automatically generating sharing metadata for FB and Twitter
-# OS Protocol is for sharing the source of your site, if you're interested. For more, see osprotocol.com
-protocols:
-    fb_image: "/assets/logo.png"
-    fb_image_width: 612
-    fb_image_height: 605
-    fb_image_type: "image/png"
-
-    twitter_image: "/assets/logo.png"
-
-    os_repo: "https://github.com/rishi-jain-27/rishi-jain-27.github.io"
-    os_rcs_type: "git"
-    os_src: "git@github.com:rishi-jain-27/rishi-jain-27.github.io.git"
+exclude:
+  - vendor/
+  - source-material/
+  - .venv/
+  - CLAUDE.md
+  - README.md
+  - cv.md
+  - cv.tex

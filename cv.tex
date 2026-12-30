@@ -5,27 +5,17 @@
 %-------------------------
 \documentclass[letterpaper,11pt]{article}
 
-% Base-only preamble: no titlesec / enumitem / marvosym / fullpage required.
-\usepackage{latexsym}
 \usepackage[margin=0.5in]{geometry}
 \usepackage[hidelinks]{hyperref}
-\usepackage{fancyhdr}
 \usepackage[english]{babel}
 \input{glyphtounicode}
 
-\pagestyle{fancy}
-\fancyhf{}
-\fancyfoot{}
-\renewcommand{\headrulewidth}{0pt}
-\renewcommand{\footrulewidth}{0pt}
-
-\urlstyle{same}
-
+\pagestyle{empty}
 \raggedbottom
 \raggedright
 \setlength{\tabcolsep}{0in}
 
-% Section formatting (titlesec-free): small-caps title + full-width rule
+% Section heading with a full-width rule
 \renewcommand{\section}[1]{%
   \vspace{6pt}%
   {\large\scshape #1}\par
@@ -59,9 +49,6 @@
     \end{tabular*}\vspace{1pt}
 }
 
-\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
-
-% List environments built on the base `list` primitive (enumitem-free).
 % Outer list: no bullet, tight 0.15in indent (used per section).
 \newcommand{\resumeSubHeadingListStart}{%
   \begin{list}{}{%

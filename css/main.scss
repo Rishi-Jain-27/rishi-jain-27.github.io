@@ -1,18 +1,7 @@
 ---
-# Only the main Sass file needs front matter (the dashes are enough)
 ---
-@charset "utf-8";
 
-/* ----- Theme tokens -----
-   Colours live as CSS custom properties so the site can switch between the
-   default dark theme and an opt-in light theme at runtime: the toggle is in the
-   header and the no-flash bootstrap (sets data-theme on <html> before first
-   paint) lives in _includes/head.html. The Sass variables below just point at
-   the custom properties, so the couple-hundred colour references further down
-   never had to change. Translucent colours go through tint() — relative colour
-   syntax — so they track whichever accent/surface the active theme defines;
-   with unchanged r g b channels that compiles to exactly the old rgba() in dark
-   mode, so the dark theme renders identically. */
+/* Runtime theme tokens */
 :root {
   --bg:        #1e1f2a;
   --bg-elev:   #292a36;
@@ -270,11 +259,6 @@ table tbody tr:nth-child(even) td {
   margin-right: auto;   /* keep logo left; nav + ⌘K group stay together on the right */
 }
 .navigation .logo:hover { color: $accent-hi; border: 0; }
-.navigation .logo img { display: none; }       /* slim: hide raster logo */
-.navigation .logo span { display: inline; }
-.navigation-menu-button { display: none; }      /* slim: ditch hamburger, links fit */
-
-.navigation nav { margin: 0; padding: 0; }
 .navigation ul.navigation-menu {
   list-style: none;
   margin: 0;
@@ -297,8 +281,6 @@ table tbody tr:nth-child(even) td {
   padding: 3rem 0 1.4rem;
   border-bottom: 1px solid $rule;
   margin-bottom: 2rem;
-  background: none !important;
-  text-shadow: none !important;
   color: $fg;
 }
 .site-header-container::after,
@@ -310,14 +292,6 @@ table tbody tr:nth-child(even) td {
   width: 64px;
   height: 1px;
   background: $accent;
-}
-.site-header-container .scrim,
-.post-header-container .scrim {
-  background: transparent !important;
-  padding: 0 !important;
-  max-width: $content-width;
-  margin: 0 auto;
-  padding: 0 1.25rem !important;
 }
 .site-header .title,
 .post-header .title {
@@ -429,7 +403,6 @@ table tbody tr:nth-child(even) td {
 @media (max-width: 540px) {
   .hero-flex { gap: 1rem; }
   .hero-photo { width: 110px; }
-  .site-header .title, .post-header .title { font-size: 1.45rem; }
 }
 
 /* Tech stack */
@@ -509,8 +482,6 @@ table tbody tr:nth-child(even) td {
   margin: 2rem 0 1.5rem;
   line-height: 1;
 }
-.page-divider .one,
-.page-divider .two { display: none; }
 .page-divider::before {
   content: '◆';
   color: $accent;
@@ -561,7 +532,6 @@ table tbody tr:nth-child(even) td {
   margin: 0 0 0.6em;
   font-size: 0.95rem;
 }
-.post-list hr { display: none; }     /* borders on <li> handle separation */
 
 /* ----- Project button (inline next to post titles) ----- */
 .project-button {
@@ -661,34 +631,6 @@ table tbody tr:nth-child(even) td {
   border-radius: 4px;
   border: 1px solid $rule;
 }
-.post .tags {
-  font-size: 0.85rem;
-  color: $fg-muted;
-  margin: 2rem 0 0;
-}
-
-/* Share row (kept minimal) */
-.post .share {
-  margin: 2rem 0 0;
-  font-size: 0.85rem;
-  color: $fg-muted;
-}
-.post .share a {
-  margin-left: 0.5rem;
-  color: $fg-muted;
-  border: 0;
-}
-.post .share a:hover { color: $accent-hi; }
-
-.post-navigation {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.9rem;
-  margin-top: 2.5rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid $rule;
-  color: $fg-muted;
-}
 
 /* ----- Generic page ----- */
 .page .post-header {
@@ -734,7 +676,6 @@ table tbody tr:nth-child(even) td {
   font-size: 0.9rem;
 }
 .pagination .page-number { padding: 0 0.75rem; }
-.pagination .fa-stack { display: none; }   /* nuke FontAwesome arrows we no longer load */
 
 /* ----- Footer ----- */
 .site-footer {
@@ -762,7 +703,6 @@ table tbody tr:nth-child(even) td {
   font-weight: 500;
   letter-spacing: 0.02em;
 }
-.site-footer p strong { color: $fg; font-weight: 500; }
 .site-footer ul {
   list-style: none;
   padding: 0;
@@ -774,8 +714,7 @@ table tbody tr:nth-child(even) td {
   border: 0;
 }
 .site-footer a:hover { color: $accent-hi; }
-.site-footer .social-media-list i { display: none; } /* FontAwesome dropped */
-.site-footer .site-signature .text { margin: 0; color: $fg-dim; }
+.site-description { margin: 0; color: $fg-dim; }
 
 /* ----- Tech stack chips ----- */
 .tech-stack {
@@ -823,17 +762,14 @@ table tbody tr:nth-child(even) td {
   }
 }
 
-/* ----- In-article h2 reveal (IntersectionObserver; no dependency) -----
-   Post-list items used to live here too — they're now driven by Motion (below). */
+/* ----- In-article headings ----- */
 @media (prefers-reduced-motion: no-preference) {
-  .js-reveal .page .post-content > h2,
-  .js-reveal .post .post-content > h2 {
+  .js-reveal .post-content > h2 {
     opacity: 0;
     transform: translateY(12px);
     transition: opacity 600ms ease, transform 600ms ease;
   }
-  .js-reveal .page .post-content > h2.is-visible,
-  .js-reveal .post .post-content > h2.is-visible {
+  .js-reveal .post-content > h2.is-visible {
     opacity: 1;
     transform: none;
   }
@@ -858,16 +794,13 @@ table tbody tr:nth-child(even) td {
 }
 
 /* ----- Mono section markers on h2 (resume, pages, posts) ----- */
-.page .post-content,
-.post .post-content {
+.post-content {
   counter-reset: section-num;
 }
-.page .post-content h2,
-.post .post-content h2 {
+.post-content h2 {
   counter-increment: section-num;
 }
-.page .post-content h2::before,
-.post .post-content h2::before {
+.post-content h2::before {
   content: "◆ " counter(section-num, decimal-leading-zero) "  ";
   font-family: $font-mono;
   font-size: 0.75em;
@@ -912,7 +845,7 @@ mjx-container { color: $fg; }
   .post-meta .post-categories { text-align: left; }
 }
 
-/* ----- Theme toggle (header control; logic in _includes/head.html) -----
+/* ----- Theme toggle (header control; logic in js/navigation.js) -----
    Matches the ⌘K trigger's surface. Shows the icon of the theme you'd switch
    to: a sun in dark mode, a moon in light mode. Both glyphs are in the markup
    and CSS swaps which is visible off the <html data-theme> attribute, so the
@@ -1121,10 +1054,10 @@ mjx-container { color: $fg; }
   .section-rail-tick, .section-rail-num, .section-rail-label { transition: none; }
 }
 
-/* ============================================================
-   Interactive vector viz  (markup _includes/viz/vectors.html, init in head)
-   ============================================================ */
-.vec-viz {
+/* ----- Article figures ----- */
+.vec-viz,
+.quant-viz,
+.flow-viz {
   margin: 2rem 0;
   padding: 0.9rem;
   background: $bg-elev;
@@ -1132,7 +1065,8 @@ mjx-container { color: $fg; }
   border-radius: 10px;
   box-shadow: 0 0 0 1px tint($accent, 0.05), 0 14px 40px -22px tint($accent, 0.35);
 }
-.vec-viz-canvas {
+.vec-viz-canvas,
+.quant-viz-canvas {
   display: block;
   width: 100%;
   height: auto;
@@ -1141,8 +1075,10 @@ mjx-container { color: $fg; }
   touch-action: none;
   cursor: grab;
 }
-.vec-viz-canvas:active { cursor: grabbing; }
-.vec-viz-readout {
+.vec-viz-canvas:active,
+.quant-viz-canvas:active { cursor: grabbing; }
+.vec-viz-readout,
+.quant-viz-readout {
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem 1.1rem;
@@ -1151,9 +1087,12 @@ mjx-container { color: $fg; }
   font-size: 0.8rem;
   color: $fg-muted;
 }
-.vec-viz-readout b { color: $fg-dim; font-weight: 400; margin-right: 0.35rem; }
+.vec-viz-readout b,
+.quant-viz-readout b { color: $fg-dim; font-weight: 400; margin-right: 0.35rem; }
 .vec-viz-readout [data-vec] { color: $accent-hi; }
-.vec-viz figcaption {
+.vec-viz figcaption,
+.quant-viz figcaption,
+.flow-viz figcaption {
   margin-top: 0.7rem;
   font-size: 0.78rem;
   color: $fg-dim;
@@ -1161,17 +1100,6 @@ mjx-container { color: $fg; }
 .vec-viz .vec-a { color: $accent; font-family: $font-mono; }
 .vec-viz .vec-b { color: $accent-hi; font-family: $font-mono; }
 
-/* ============================================================
-   Interactive quantization viz  (markup _includes/viz/quantize.html, init inline)
-   ============================================================ */
-.quant-viz {
-  margin: 2rem 0;
-  padding: 0.9rem;
-  background: $bg-elev;
-  border: 1px solid $rule;
-  border-radius: 10px;
-  box-shadow: 0 0 0 1px tint($accent, 0.05), 0 14px 40px -22px tint($accent, 0.35);
-}
 .quant-viz-bar {
   display: flex;
   flex-wrap: wrap;
@@ -1202,51 +1130,13 @@ mjx-container { color: $fg; }
   border-color: $accent;
   font-weight: 600;
 }
-.quant-viz-canvas {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 7px;
-  background: var(--viz-canvas);
-  touch-action: none;
-  cursor: grab;
-}
-.quant-viz-canvas:active { cursor: grabbing; }
-.quant-viz-readout {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem 1.1rem;
-  margin-top: 0.85rem;
-  font-family: $font-mono;
-  font-size: 0.8rem;
-  color: $fg-muted;
-}
-.quant-viz-readout b { color: $fg-dim; font-weight: 400; margin-right: 0.35rem; }
 .quant-viz-readout [data-q] { color: $accent-hi; }
-.quant-viz figcaption {
-  margin-top: 0.7rem;
-  font-size: 0.78rem;
-  color: $fg-dim;
-}
 .quant-viz .quant-a { color: $accent; }
 
-.flow-viz {
-  margin: 2rem 0;
-  padding: 0.9rem;
-  background: $bg-elev;
-  border: 1px solid $rule;
-  border-radius: 10px;
-  box-shadow: 0 0 0 1px tint($accent, 0.05), 0 14px 40px -22px tint($accent, 0.35);
-}
 .flow-viz svg {
   display: block;
   width: 100%;
   height: auto;
-}
-.flow-viz figcaption {
-  margin-top: 0.7rem;
-  font-size: 0.78rem;
-  color: $fg-dim;
 }
 .flow-viz .flow-a { color: $accent; font-family: $font-mono; }
 

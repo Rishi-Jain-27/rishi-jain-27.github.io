@@ -1,76 +1,48 @@
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% assign description = page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 160 | escape_once %}
+  {% assign canonical = page.url | absolute_url %}
+  <title>{% if page.title %}{{ page.title | escape_once }} — {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ description }}">
+  <meta name="author" content="{{ site.title }}">
+  <meta name="copyright" content="&copy; {{ site.title }} {{ site.time | date: '%Y' }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{{ page.title | default: site.title | escape_once }}">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="{{ canonical }}">
+  <link rel="alternate" type="application/rss+xml" href="{{ '/feed.xml' | relative_url }}">
 
-  <title>{% if page.title %}{{ page.title }} — {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
-  <meta name="description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description }}{% endif %}">
-  {% if site.name %}
-  <meta name="author" content="{{ site.name }}">
-  <meta name="copyright" content="&copy; {{ site.name }} {{ site.time | date: '%Y' }}">
-  {% endif %}
+  <link rel="icon" type="image/svg+xml" href="{{ "/assets/icons/favicon.svg" | relative_url }}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ "/assets/icons/favicon-32x32.png" | relative_url }}">
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ "/assets/icons/favicon-16x16.png" | relative_url }}">
+  <link rel="shortcut icon" href="{{ "/assets/icons/favicon.ico" | relative_url }}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ "/assets/icons/apple-icon-180x180.png" | relative_url }}">
 
   <meta name="theme-color" content="#1e1f2a">
-
-  <!-- Colour theme: set <html data-theme> before the stylesheet loads so there's
-       no flash. The dark brand theme is the default for everyone; light is purely
-       opt-in via the toggle and only sticks once the visitor chooses it (we don't
-       follow the OS preference). The toggle button lives in the header;
-       __toggleTheme is also reused by ⌘K. -->
   <script>
-    (function () {
-      var KEY = 'theme';
-      var root = document.documentElement;
-      function stored() {
-        try { var v = localStorage.getItem(KEY); return (v === 'light' || v === 'dark') ? v : null; } catch (e) { return null; }
+    // Apply the saved theme before the first paint, even on a slow connection.
+    try {
+      if (localStorage.getItem('theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+        document.querySelector('meta[name="theme-color"]').content = '#faf7f1';
       }
-      function apply(theme) {
-        if (theme === 'light') root.setAttribute('data-theme', 'light');
-        else root.removeAttribute('data-theme');
-        var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', theme === 'light' ? '#faf7f1' : '#1e1f2a');
-        var btns = document.querySelectorAll('[data-theme-toggle]');
-        for (var i = 0; i < btns.length; i++) {
-          btns[i].setAttribute('aria-label', theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
-          btns[i].setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
-        }
-      }
-      window.__toggleTheme = function () {
-        var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-        try { localStorage.setItem(KEY, next); } catch (e) {}
-        apply(next);
-      };
-
-      apply(stored() || 'dark');   /* pre-paint, before the body exists */
-
-      function ready(fn) {
-        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
-        else fn();
-      }
-      ready(function () {
-        apply(stored() || 'dark');   /* re-stamp aria now the button is in the DOM */
-        var btns = document.querySelectorAll('[data-theme-toggle]');
-        for (var i = 0; i < btns.length; i++) { btns[i].addEventListener('click', window.__toggleTheme); }
-      });
-    })();
+    } catch {}
+    let motionFallback;
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('js-motion');
+      // Restore visibility even if either the local script or the CDN fails.
+      motionFallback = setTimeout(() => document.documentElement.classList.remove('js-motion'), 2500);
+    }
   </script>
-
-  <link rel="icon" type="image/svg+xml" href="{{ "/assets/icons/favicon.svg" | prepend: site.baseurl }}">
-  <link rel="icon" type="image/png" sizes="32x32" href="{{ "/assets/icons/favicon-32x32.png" | prepend: site.baseurl }}">
-  <link rel="icon" type="image/png" sizes="16x16" href="{{ "/assets/icons/favicon-16x16.png" | prepend: site.baseurl }}">
-  <link rel="shortcut icon" href="{{ "/assets/icons/favicon.ico" | prepend: site.baseurl }}">
-  <link rel="apple-touch-icon" sizes="180x180" href="{{ "/assets/icons/apple-icon-180x180.png" | prepend: site.baseurl }}">
-
-  {% if site.protocols.fb_image %}
-  <meta property="og:description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description }}{% endif %}" />
-  <meta property="og:url" content="{% if page.url %}{{ site.url }}{{ page.url }}{% else %}{{ site.url }}{% endif %}">
-  <meta property="og:site_name" content="{{ site.title }}" />
-  <meta property="og:title" content="{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}" />
-  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="{{ '/css/main.css' | relative_url }}">
+  <script defer src="{{ '/js/navigation.js' | relative_url }}"></script>
+  <script defer src="{{ '/js/motion.js' | relative_url }}"></script>
+  {% if page.layout == 'post' %}
+    <script defer src="{{ '/js/sections.js' | relative_url }}"></script>
   {% endif %}
-
-  <link rel="stylesheet" href="{{ "/css/main.css" | prepend: site.baseurl }}">
-  <link rel="canonical" href="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}">
 
   {% if page.math %}
   <script>
@@ -90,243 +62,4 @@
   <script type="text/javascript" id="MathJax-script" async
     src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
   {% endif %}
-
-  <script>
-    (function () {
-      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      if (!('IntersectionObserver' in window)) return;
-
-      var root = document.documentElement;
-
-      function ready(fn) {
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', fn);
-        } else {
-          fn();
-        }
-      }
-
-      /* ---- Dependency-free reveal for in-article h2 section markers ---- */
-      root.classList.add('js-reveal');
-      ready(function () {
-        var targets = document.querySelectorAll('.page .post-content > h2, .post .post-content > h2');
-        if (!targets.length) return;
-        var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              io.unobserve(entry.target);
-            }
-          });
-        }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
-        targets.forEach(function (el) { io.observe(el); });
-      });
-
-      /* ---- Spring-based entrance choreography via Motion (motion.dev) ----
-         Elements start hidden via the .js-motion CSS rules (no flash); Motion
-         then springs them in. If the CDN module can't be reached, the fallback
-         drops .js-motion and everything reverts to its visible resting state. */
-      root.classList.add('js-motion');
-      var revealed = false;
-      var fallback = setTimeout(function () {
-        revealed = true;
-        root.classList.remove('js-motion');
-      }, 2500);
-
-      import('https://cdn.jsdelivr.net/npm/motion@11.11.13/+esm').then(function (Motion) {
-        clearTimeout(fallback);
-        if (revealed) return;
-        var animate = Motion.animate, stagger = Motion.stagger, inView = Motion.inView;
-        var scroll = Motion.scroll;
-        var ease = [0.16, 1, 0.3, 1];
-
-        /* Magnetic hover: the element follows the cursor by a fraction of the
-           offset from its centre, then springs back on leave. We write the
-           transform directly during pointermove (cheap, snappy) and only run a
-           spring on release; clearing the inline transform on completion hands
-           control back to the CSS :hover rule. Fine-pointer devices only. */
-        var finePointer = !window.matchMedia || window.matchMedia('(pointer: fine)').matches;
-        function magnetize(el) {
-          var cur = { x: 0, y: 0 };
-          function apply() {
-            el.style.transform = 'translate(' + cur.x.toFixed(2) + 'px,' + cur.y.toFixed(2) + 'px)';
-          }
-          el.addEventListener('pointermove', function (e) {
-            var r = el.getBoundingClientRect();
-            cur.x = (e.clientX - (r.left + r.width / 2)) * 0.3;
-            cur.y = (e.clientY - (r.top + r.height / 2)) * 0.3 - 2;
-            apply();
-          });
-          el.addEventListener('pointerleave', function () {
-            animate(cur, { x: 0, y: 0 }, {
-              type: 'spring', stiffness: 220, damping: 16, mass: 0.5,
-              onUpdate: apply,
-              onComplete: function () { el.style.transform = ''; }
-            });
-          });
-        }
-
-        ready(function () {
-          /* 1. Page-load transition: the content column rises + fades in. */
-          animate('.page-content', { opacity: [0, 1], y: [16, 0] }, { duration: 0.5, ease: ease })
-            .then(function () {
-              var pc = document.querySelector('.page-content');
-              if (pc) { pc.style.opacity = '1'; pc.style.transform = ''; pc.style.translate = ''; }
-            }).catch(function () {});
-
-          /* 2. Home hero choreography (present on the home page only). */
-          if (document.querySelector('.hero-flex')) {
-            /* Photo springs in, then — once settled — its inline transform is
-               cleared and a gentle scroll parallax takes over (drifts up as the
-               hero scrolls past). Set up only after the entrance finishes so the
-               scroll binding doesn't snap the spring mid-flight. */
-            animate('.hero-photo-frame',
-              { opacity: [0, 1], y: [28, 0], scale: [0.94, 1] },
-              { type: 'spring', visualDuration: 0.7, bounce: 0.35, delay: 0.1 }
-            ).then(function () {
-              var frame = document.querySelector('.hero-photo-frame');
-              if (!frame) return;
-              frame.style.opacity = '1';
-              frame.style.transform = '';
-              frame.style.translate = '';
-              frame.style.scale = '';
-              if (scroll) {
-                scroll(
-                  animate(frame, { y: [0, -40] }, { ease: 'linear' }),
-                  { target: frame, offset: ['start start', 'end start'] }
-                );
-              }
-            }).catch(function () {});
-
-            var heroText = document.querySelectorAll('.hero-text .title, .hero-text .subtitle, .hero-connect, .hero-stack-label');
-            if (heroText.length) {
-              animate([].slice.call(heroText),
-                { opacity: [0, 1], y: [22, 0] },
-                { type: 'spring', visualDuration: 0.6, bounce: 0.3, delay: stagger(0.1, { start: 0.22 }) });
-            }
-
-            /* Tech tiles cascade in; afterwards strip the inline transforms
-               Motion leaves behind so the CSS :hover lift keeps working
-               (inline styles would otherwise win over the :hover rule). */
-            animate('.tech-tile',
-              { opacity: [0, 1], y: [20, 0], scale: [0.9, 1] },
-              { type: 'spring', visualDuration: 0.55, bounce: 0.4, delay: stagger(0.035, { start: 0.45 }) }
-            ).then(function () {
-              var tiles = document.querySelectorAll('.tech-tile');
-              for (var i = 0; i < tiles.length; i++) {
-                tiles[i].style.opacity = '1';
-                tiles[i].style.transform = '';
-                tiles[i].style.translate = '';
-                tiles[i].style.scale = '';
-              }
-            }).catch(function () {});
-
-            /* 3. Post-list items spring in as they scroll into view (one-shot).
-               Motion's inView hands the callback an IntersectionObserverEntry,
-               not the element — animate the captured `li`, not the arg, or the
-               items stay stuck at the .js-motion opacity:0 and vanish. Strip the
-               inline styles on completion so nothing is stranded. */
-            var items = document.querySelectorAll('.post-list > li');
-            for (var j = 0; j < items.length; j++) {
-              (function (li, idx) {
-                inView(li, function () {
-                  animate(li,
-                    { opacity: [0, 1], y: [24, 0] },
-                    { type: 'spring', visualDuration: 0.6, bounce: 0.28, delay: Math.min(idx, 4) * 0.06 }
-                  ).then(function () {
-                    li.style.opacity = '1';
-                    li.style.transform = '';
-                    li.style.translate = '';
-                  }).catch(function () {});
-                }, { amount: 0.15 });
-              })(items[j], j);
-            }
-          }
-
-          /* Reading progress bar: scrub its scaleX from 0→1 across the page's
-             scroll. Only present on post pages; no-op elsewhere. */
-          var bar = document.querySelector('.reading-progress');
-          if (bar && scroll) {
-            scroll(animate(bar, { scaleX: [0, 1] }, { ease: 'linear' }));
-          }
-
-          /* Magnetic hover on tech tiles and inline project buttons. */
-          if (finePointer) {
-            var magnets = document.querySelectorAll('.tech-tile, .project-button');
-            for (var k = 0; k < magnets.length; k++) { magnetize(magnets[k]); }
-          }
-        });
-      }).catch(function () {
-        clearTimeout(fallback);
-        revealed = true;
-        root.classList.remove('js-motion');
-      });
-    })();
-  </script>
-
-  <script>
-    /* ---- Scroll-spy section rail (long posts) ----
-       Independent of Motion and NOT gated on reduced-motion: it's navigation,
-       so it must work for everyone. Builds a fixed margin rail from the post's
-       h2 markers and lights the active one as you scroll. CSS hides the rail
-       below 1240px (no room). No-ops on pages without a post body. */
-    (function () {
-      if (!('IntersectionObserver' in window)) return;
-      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      function start() {
-        var content = document.querySelector('.post .post-content');
-        if (!content) return;
-        var heads = content.querySelectorAll(':scope > h2');
-        if (heads.length < 2) return;
-
-        var rail = document.createElement('nav');
-        rail.className = 'section-rail';
-        rail.setAttribute('aria-label', 'Sections');
-
-        var byId = {};
-        Array.prototype.forEach.call(heads, function (h, i) {
-          if (!h.id) h.id = 'section-' + (i + 1);
-          var a = document.createElement('a');
-          a.className = 'section-rail-item';
-          a.href = '#' + h.id;
-          var n = ('0' + (i + 1)).slice(-2);
-          a.innerHTML = '<span class="section-rail-tick"></span>' +
-                        '<span class="section-rail-num">' + n + '</span>' +
-                        '<span class="section-rail-label"></span>';
-          a.querySelector('.section-rail-label').textContent = h.textContent;
-          a.addEventListener('click', function (e) {
-            e.preventDefault();
-            h.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-            history.replaceState(null, '', '#' + h.id);
-          });
-          rail.appendChild(a);
-          byId[h.id] = a;
-        });
-        document.body.appendChild(rail);
-
-        function setActive(id) {
-          for (var key in byId) {
-            if (byId.hasOwnProperty(key)) byId[key].classList.toggle('is-active', key === id);
-          }
-        }
-
-        /* The rootMargin pins a thin activation band near the top of the
-           viewport; whichever heading sits in it is the current section. */
-        var active = heads[0].id;
-        var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (en) {
-            if (en.isIntersecting) active = en.target.id;
-          });
-          setActive(active);
-        }, { rootMargin: '-12% 0px -78% 0px', threshold: 0 });
-        Array.prototype.forEach.call(heads, function (h) { io.observe(h); });
-        setActive(active);
-      }
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', start);
-      } else { start(); }
-    })();
-  </script>
 </head>

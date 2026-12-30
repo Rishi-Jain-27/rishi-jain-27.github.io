@@ -1,25 +1,19 @@
 .DS_Store
-
-# Compiled site
-_site
+_site/
 .jekyll-cache/
-
-# Sass garbage
-.sass-cache
-
-# Bundler
+.jekyll-metadata
+.sass-cache/
 .bundle/
 vendor/
-
-# Python venv — local tooling (codespell, etc.)
 .venv/
 
-# Source material for in-progress posts — local-only, transient
+# Local writing materials
 source-material/*
 !source-material/.gitkeep
-
-# Writing voice source — archived locally, integrated into CLAUDE.md
 .voice-source/
 
-CLAUDE.md
-.gitignore
+# LaTeX intermediates
+/cv.aux
+/cv.log
+/cv.out
+/cv.synctex.gz

@@ -1,154 +1,76 @@
 ---
 layout: default
 ---
-<div class="home">
-
-  <div class="site-header-container">
-    <div class="scrim">
-      <header class="site-header">
-
-        <div class="hero-flex">
-          <div class="hero-photo-frame">
-            <img
-              class="hero-photo"
-              src="{{ '/assets/profile-hero.png' | prepend: site.baseurl }}"
-              alt="{{ site.name | default: site.title }}"
-            />
-          </div>
-          <div class="hero-text">
-            <h1 class="title">{{ site.title }}</h1>
-            {% if site.subtitle %}<p class="subtitle">{{ site.subtitle }}</p>{% endif %}
-            <div class="hero-connect" aria-label="Get in touch">
-              <a class="connect-button" href="https://mail.google.com/mail/?view=cm&fs=1&to=27rishijainpersonalemail@gmail.com&su=Hello%20Rishi" target="_blank" rel="noopener noreferrer" title="Email me">
-                <span class="connect-icon" aria-hidden="true">✉</span>Email <span class="connect-arrow" aria-hidden="true">↗</span>
-              </a>
-              <a class="connect-button" href="https://www.linkedin.com/in/rishi-jain-14a98a405/" target="_blank" rel="noopener noreferrer" title="Connect on LinkedIn">
-                <span class="connect-icon" aria-hidden="true">in</span>LinkedIn <span class="connect-arrow" aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </div>
+<div class="site-header-container">
+  <header class="wrapper site-header">
+    <div class="hero-flex">
+      <div class="hero-photo-frame">
+        <img
+          class="hero-photo"
+          src="{{ '/assets/profile-hero.png' | relative_url }}"
+          alt="{{ site.title }}"
+        />
+      </div>
+      <div class="hero-text">
+        <h1 class="title">{{ site.title }}</h1>
+        {% if site.subtitle %}<p class="subtitle">{{ site.subtitle }}</p>{% endif %}
+        <div class="hero-connect" aria-label="Get in touch">
+          <a class="connect-button" href="{% include email_url.html %}" target="_blank" rel="noopener noreferrer" title="Email me">
+            <span class="connect-icon" aria-hidden="true">✉</span>Email <span class="connect-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="connect-button" href="{{ site.linkedin_url }}" target="_blank" rel="noopener noreferrer" title="Connect on LinkedIn">
+            <span class="connect-icon" aria-hidden="true">in</span>LinkedIn <span class="connect-arrow" aria-hidden="true">↗</span>
+          </a>
         </div>
-
-        <div class="hero-stack" aria-label="Technical stack">
-          <p class="hero-stack-label">Tech stack</p>
-          <div class="hero-stack-grid">
-            <a class="tech-tile" href="https://docs.python.org/3/" target="_blank" rel="noopener noreferrer" title="Python documentation">
-              <span class="tech-icon" style="--icon-url: url('https://cdn.simpleicons.org/python'); --icon-color: #3776AB;"></span>
-              <span class="tech-label">Python</span>
-            </a>
-            <a class="tech-tile" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noopener noreferrer" title="JavaScript documentation">
-              <span class="tech-icon" style="--icon-url: url('https://cdn.simpleicons.org/javascript'); --icon-color: #F7DF1E;"></span>
-              <span class="tech-label">JavaScript</span>
-            </a>
-            <a class="tech-tile" href="https://docs.oracle.com/en/java/" target="_blank" rel="noopener noreferrer" title="Java documentation">
-              <span class="tech-icon" style="--icon-url: url('https://cdn.simpleicons.org/openjdk'); --icon-color: #ED8B00;"></span>
-              <span class="tech-label">Java</span>
-            </a>
-            <a class="tech-tile" href="https://www.postgresql.org/docs/current/sql.html" target="_blank" rel="noopener noreferrer" title="SQL documentation">
-              <span class="tech-icon" style="--icon-url: url('https://cdn.simpleicons.org/postgresql'); --icon-color: #4169E1;"></span>
-              <span class="tech-label">SQL</span>
-            </a>
-            <a class="tech-tile" href="https://nodejs.org/docs/latest/api/" target="_blank" rel="noopener noreferrer" title="Node.js documentation">
-              <span class="tech-icon" style="--icon-url: url('https://cdn.simpleicons.org/nodedotjs'); --icon-color: #5FA04E;"></span>
-              <span class="tech-label">Node.js</span>
-            </a>
-            <a class="tech-tile" href="https://pytorch.org/docs/stable/index.html" target="_blank" rel="noopener noreferrer" title="PyTorch documentation">
-              <span class="tech-icon" style="--icon-url: url('https://cdn.simpleicons.org/pytorch'); --icon-color: #EE4C2C;"></span>
-              <span class="tech-label">PyTorch</span>
-            </a>
-            <a class="tech-tile" href="https://huggingface.co/docs/transformers" target="_blank" rel="noopener noreferrer" title="Hugging Face Transformers documentation">
-              <span class="tech-icon" style="--icon-url: url('https://cdn.simpleicons.org/huggingface'); --icon-color: #FFD21E;"></span>
-              <span class="tech-label">Transformers</span>
-            </a>
-            <a class="tech-tile" href="https://scikit-learn.org/stable/" target="_blank" rel="noopener noreferrer" title="scikit-learn documentation">
-              <span class="tech-icon" style="--icon-url: url('https://cdn.simpleicons.org/scikitlearn'); --icon-color: #F7931E;"></span>
-              <span class="tech-label">scikit-learn</span>
-            </a>
-            <a class="tech-tile" href="https://pandas.pydata.org/docs/" target="_blank" rel="noopener noreferrer" title="pandas documentation">
-              <span class="tech-icon" style="--icon-url: url('https://cdn.simpleicons.org/pandas'); --icon-color: #E70488;"></span>
-              <span class="tech-label">pandas</span>
-            </a>
-            <a class="tech-tile" href="https://numpy.org/doc/stable/" target="_blank" rel="noopener noreferrer" title="NumPy documentation">
-              <span class="tech-icon" style="--icon-url: url('https://cdn.simpleicons.org/numpy'); --icon-color: #4DABCF;"></span>
-              <span class="tech-label">NumPy</span>
-            </a>
-            <a class="tech-tile" href="https://render.com/docs" target="_blank" rel="noopener noreferrer" title="Render documentation">
-              <span class="tech-icon" style="--icon-url: url('https://cdn.simpleicons.org/render'); --icon-color: #46E3B7;"></span>
-              <span class="tech-label">Render</span>
-            </a>
-            <a class="tech-tile" href="https://developers.cloudflare.com/" target="_blank" rel="noopener noreferrer" title="Cloudflare documentation">
-              <span class="tech-icon" style="--icon-url: url('https://cdn.simpleicons.org/cloudflare'); --icon-color: #F38020;"></span>
-              <span class="tech-label">Cloudflare</span>
-            </a>
-            <a class="tech-tile" href="https://github.com/Rishi-Jain-27" target="_blank" rel="noopener noreferrer" title="Rishi Jain on GitHub">
-              <span class="tech-icon" style="--icon-url: url('https://cdn.simpleicons.org/github'); --icon-color: #FFFFFF;"></span>
-              <span class="tech-label">GitHub</span>
-            </a>
-            <a class="tech-tile" href="https://vercel.com/docs" target="_blank" rel="noopener noreferrer" title="Vercel documentation">
-              <span class="tech-icon" style="--icon-url: url('https://cdn.simpleicons.org/vercel'); --icon-color: #FFFFFF;"></span>
-              <span class="tech-label">Vercel</span>
-            </a>
-            <a class="tech-tile" href="https://upstash.com/docs" target="_blank" rel="noopener noreferrer" title="Upstash documentation">
-              <span class="tech-icon" style="--icon-url: url('https://cdn.simpleicons.org/upstash'); --icon-color: #00E9A3;"></span>
-              <span class="tech-label">Upstash</span>
-            </a>
-            <a class="tech-tile tech-tile--noicon" href="https://en.wikipedia.org/wiki/Cron" target="_blank" rel="noopener noreferrer" title="Cron documentation">
-              <span class="tech-icon-text" aria-hidden="true">{ }</span>
-              <span class="tech-label">CronJob</span>
-            </a>
-            <a class="tech-tile tech-tile--noicon" href="https://en.wikipedia.org/wiki/Retrieval-augmented_generation" target="_blank" rel="noopener noreferrer" title="Retrieval-augmented generation">
-              <span class="tech-icon-text" aria-hidden="true">▦</span>
-              <span class="tech-label">RAG</span>
-            </a>
-            <a class="tech-tile tech-tile--noicon" href="https://docs.anthropic.com/" target="_blank" rel="noopener noreferrer" title="LLM integration (Anthropic docs)">
-              <span class="tech-icon-text" aria-hidden="true">✦</span>
-              <span class="tech-label">LLMs</span>
-            </a>
-            <a class="tech-tile tech-tile--noicon" href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener noreferrer" title="OWASP: Prompt injection (LLM01)">
-              <span class="tech-icon-text" aria-hidden="true">⚠</span>
-              <span class="tech-label">Prompt Injection</span>
-            </a>
-          </div>
-        </div>
-
-      </header>
+      </div>
     </div>
-  </div>
 
-  <div class="wrapper">
-    <ul class="post-list">
-      {% for post in paginator.posts %}
-      <li>
-        <h2>
-          <a class="post-link" href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a>
-          {% if post.project_url %}<a class="project-button" href="{{ post.project_url }}" target="_blank" rel="noopener noreferrer" title="Open project: {{ post.project_url }}">{{ post.project_label | default: "Open" }} <span class="project-button-arrow" aria-hidden="true">↗</span></a>{% endif %}
-          {% if post.code_url %}<a class="project-button" href="{{ post.code_url }}" target="_blank" rel="noopener noreferrer" title="View code: {{ post.code_url }}">{{ post.code_label | default: "Code" }} <span class="project-button-arrow" aria-hidden="true">↗</span></a>{% endif %}
-        </h2>
-        <section class="post-excerpt" itemprop="description">
-          <p>{{ post.content | strip_html | truncatewords: 50 }}</p>
-        </section>
-        <section class="post-meta">
-          <div class="post-date">{{ post.date | date: "%B %-d, %Y" }}</div>
-          <div class="post-categories">
-            {% if post.categories.size > 0 %}{% for cat in post.categories %}<a href="{{ site.baseurl }}/posts/#{{ cat }}">{{ cat | capitalize }}</a>{% if forloop.last == false %}, {% endif %}{% endfor %}{% endif %}
-          </div>
-        </section>
-      </li>
-      {% endfor %}
-    </ul>
+    <div class="hero-stack" aria-label="Technical stack">
+      <p class="hero-stack-label">Tech stack</p>
+      <div class="hero-stack-grid">
+        {% for tech in site.data.stack %}
+          <a class="tech-tile" href="{{ tech.url | default: site.github_url }}" target="_blank" rel="noopener noreferrer"
+             title="{% if tech.title %}{{ tech.title }}{% else %}{{ tech.name }} documentation{% endif %}">
+            {% if tech.icon %}
+              <span class="tech-icon" style="--icon-url: url('https://cdn.simpleicons.org/{{ tech.icon }}'); --icon-color: {{ tech.color }};"></span>
+            {% else %}
+              <span class="tech-icon-text" aria-hidden="true">{{ tech.glyph }}</span>
+            {% endif %}
+            <span class="tech-label">{{ tech.name }}</span>
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+  </header>
+</div>
 
-    {% if paginator.total_pages > 1 %}
-    <nav class="pagination" role="navigation">
-      <p>
-        {% if paginator.previous_page %}
-          <a class="newer-posts" href="{{ site.baseurl }}{{ paginator.previous_page_path }}">&larr; Newer</a>
-        {% endif %}
-        <span class="page-number">Page {{ paginator.page }} of {{ paginator.total_pages }}</span>
-        {% if paginator.next_page %}
-          <a class="older-posts" href="{{ site.baseurl }}{{ paginator.next_page_path }}">Older &rarr;</a>
-        {% endif %}
-      </p>
-    </nav>
-    {% endif %}
-  </div>
+<div class="wrapper">
+  <ul class="post-list">
+    {% for post in paginator.posts %}
+    <li>
+      <h2>
+        <a class="post-link" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        {% include project_links.html post=post %}
+      </h2>
+      <section class="post-excerpt">
+        <p>{{ post.content | strip_html | truncatewords: 50 }}</p>
+      </section>
+      {% include post_meta.html post=post %}
+    </li>
+    {% endfor %}
+  </ul>
+
+  {% if paginator.total_pages > 1 %}
+  <nav class="pagination">
+    <p>
+      {% if paginator.previous_page %}
+        <a href="{{ paginator.previous_page_path | relative_url }}">&larr; Newer</a>
+      {% endif %}
+      <span class="page-number">Page {{ paginator.page }} of {{ paginator.total_pages }}</span>
+      {% if paginator.next_page %}
+        <a href="{{ paginator.next_page_path | relative_url }}">Older &rarr;</a>
+      {% endif %}
+    </p>
+  </nav>
+  {% endif %}
 </div>

@@ -157,7 +157,7 @@ Background: two soft radial `$accent` gradients over `$bg` for ambient glow, on 
 
 ### Recurring visual signatures
 
-- **`// 01` section markers**, auto-numbered via CSS counters on `.page/.post .post-content h2`. NOTE: Rishi wants to move off the `//` code-comment style toward a dash or light numbering — propose this when touching heading styles.
+- Section headings use ◆ and a two-digit CSS counter.
 - **Accent left-bar slide-in** on post-list hover (`.post-list > li::before`); hover nudges the item right 0.7rem.
 - **Inline project pill** next to post titles when frontmatter has `project_url` (uppercase mono badge with `↗`).
 - **Accent diamond divider** (`◆`) instead of a horizontal rule.
@@ -166,30 +166,7 @@ Background: two soft radial `$accent` gradients over `$bg` for ambient glow, on 
 
 ## Repo layout
 
-All styling lives in `css/main.scss` — there is no `_sass/` directory (the dead Centrarium `_sass/` light-theme, archive layout, and tooltips were deleted in 2026-05; `main.scss` never imported them). To add partials you'd re-create `_sass/` and `@import` from `main.scss`.
-
-```
-_config.yml             title, social links, OG image, pagination (5/page), exclude list
-_layouts/
-  default.html          shell: head + header + {{ content }} + footer; adds .bg-glow
-  page.html             static pages (resume, about, posts index)
-  post.html             blog posts; adds .reading-progress
-_includes/
-  head.html             <head>, meta, favicons, OG; h2 scroll-reveal observer; Motion choreography; scroll-spy rail builder
-  header.html           top nav: .logo + .navigation-menu + ⌘K trigger
-  nav_links.html        iterates site.pages where main_nav: true
-  footer.html           three-column footer: nav / contact / signature
-  command_palette.html  ⌘K palette: markup + Liquid-built index + behaviour
-  viz/vectors.html      reusable interactive 2D vector widget
-  page_divider.html     the ◆ divider
-_posts/                 YYYY-MM-DD-slug.md
-css/main.scss           ★ the only stylesheet, self-contained (no @import)
-js/                     empty; JS lives inline in head.html (Motion from CDN)
-index.html              home: hero (photo + title + tech grid) + paginated post list
-posts.md / resume.md / about.md   nav pages
-assets/                 profile-hero.png, logo.png, lin-alg-vectors-3d.png, /icons/
-feed.xml                RSS
-```
+See [README.md](README.md) for build checks and content locations. Shared markup lives in `_includes/`, with the site shell and page types in `_layouts/`. The home and archive share `project_links.html`. Home and post pages share `post_meta.html`. All styles live in `css/main.scss`.
 
 ---
 
@@ -212,7 +189,7 @@ math: true                           # optional, loads MathJax
 ---
 ```
 
-Body is kramdown. `## Section` headings auto-get `// 01`, `// 02` markers. Follow the WRITING VOICE section above. A project post should also (1) carry `project_url`/`project_label` and (2) link the project early in the body.
+Body is kramdown. `## Section` headings auto-get `◆ 01`, `◆ 02` markers. Follow the WRITING VOICE section above. A project post should also (1) carry `project_url`/`project_label` and (2) link the project early in the body.
 
 ### Adding a nav page
 
@@ -229,12 +206,12 @@ MathJax v3 from CDN, **opt-in per page** via `math: true`. Pages without it don'
 - **Do not** use `$ ... $` (collides with currency) or `$$ ... $$` (kramdown math is disabled in [_config.yml](_config.yml)); use `\\[ \\]`.
 - MathJax skips `pre`/`code`, so backtick samples render literally. Equation numbering is off (`tags: 'none'` in [_includes/head.html](_includes/head.html)). Display equations scroll horizontally on overflow (the `mjx-container[display="true"]` rule in main.scss).
 
-### Motion / animation (two systems, both in [_includes/head.html](_includes/head.html))
+### Motion and animation in [js/motion.js](js/motion.js)
 
 Both gated on `prefers-reduced-motion: no-preference`, both no-ops if their JS doesn't run.
 
 1. **IntersectionObserver (dependency-free):** adds `.js-reveal` to `<html>`, observes in-article `.page/.post .post-content > h2` for scroll fade-in (CSS in the `.js-reveal …` block).
-2. **Motion ([motion.dev](https://motion.dev), pinned `@11.11.13`, don't use `@latest`):** dynamic `import(...)` adds `.js-motion` to `<html>` (CSS hides animated elements so there's no flash), then springs in: page-load `.page-content`; home hero (`.hero-photo-frame` → title/subtitle → staggered `.tech-tile`); post-list items via `inView`; hero-photo parallax; reading-progress bar `scaleX`; magnetic hover on `.tech-tile`/`.project-button` (fine-pointer only).
+2. **Motion ([motion.dev](https://motion.dev), pinned `@11.11.13`, don't use `@latest`):** the head bootstrap adds `.js-motion` to `<html>` before the dynamic import (CSS hides animated elements so there's no flash), then springs in: page-load `.page-content`; home hero (`.hero-photo-frame` → title/subtitle → staggered `.tech-tile`); post-list items via `inView`; hero-photo parallax; reading-progress bar `scaleX`; magnetic hover on `.tech-tile`/`.project-button` (fine-pointer only).
 
 A JS-free third piece: ambient gold glow (`.bg-glow`) drifts via CSS `@keyframes glow-drift`.
 
@@ -245,14 +222,13 @@ Gotchas:
 
 ### Interactive components (vanilla JS, none depend on the Motion CDN)
 
-- **⌘K command palette** ([_includes/command_palette.html](_includes/command_palette.html), `.cmdk*`, included once in default.html): opens on ⌘K/Ctrl-K, `/` (unless typing in a field), or the `[data-cmdk-open]` trigger. Index is **Liquid-built at build time** (all posts, `main_nav` pages, static actions) as a JS array literal. Fuzzy subsequence match over title+categories; external actions (`"x": true`) open in a new tab. Add a quick action by appending to `INDEX`.
-- **Scroll-spy section rail** (second `<script>` in head.html, `.section-rail*`): on posts with ≥2 `##` sections, builds a fixed left rail of the numbered markers; active section lights gold (IntersectionObserver), hover expands labels, click smooth-scrolls (honouring reduced-motion). Hidden below 1240px. Assigns `id`s (`section-1`, …) to h2s lacking them.
-- **Interactive vector widget** ([_includes/viz/vectors.html](_includes/viz/vectors.html), `.vec-viz*`): canvas with two draggable vectors; live dot product, norms, cosine, angle. Drop in with `{% raw %}{% include viz/vectors.html %}{% endraw %}` (optional `a="4,1" b="1,3"`, grid ±6, snap 0.5). Init ships only on pages using the include (guarded by `window.__vecVizBooted`), scans all `.vec-viz`. Theme colours are hardcoded as a `C` map mirroring the SCSS tokens — update both if the palette changes. It's 2D, so on-page examples should use 2D vectors.
+- **⌘K command palette** ([_includes/command_palette.html](_includes/command_palette.html), `.cmdk*`, included once in default.html): opens on ⌘K/Ctrl-K, `/` (unless typing in a field), or the `[data-cmdk-open]` trigger. Index is **Liquid-built at build time** (all posts, `main_nav` pages, static actions) as a JS array literal. Fuzzy subsequence match over title+categories; external actions (`"x": true`) open in a new tab. Add a quick action by appending to `INDEX` in `js/navigation.js`.
+- **Scroll-spy section rail** (`js/sections.js`, `.section-rail*`): on posts with ≥2 `##` sections, builds a fixed left rail of the numbered markers; active section lights gold (IntersectionObserver), hover expands labels, click smooth-scrolls (honouring reduced-motion). Hidden below 1240px. Assigns `id`s (`section-1`, …) to h2s lacking them.
+- **Interactive vector widget** ([_includes/viz/vectors.html](_includes/viz/vectors.html), `.vec-viz*`): canvas with two draggable vectors; live dot product, norms, cosine, angle. Drop in with `{% raw %}{% include viz/vectors.html %}{% endraw %}` (optional `a="4,1" b="1,3"`, grid ±6, snap 0.5). The include loads `js/viz/vectors.js`. Canvas colours, sizing and initialization are shared in `js/viz/canvas.js`.
 
-### Tech tiles on home (inline in [index.html](index.html))
+### Tech tiles on home
 
-- **With icon:** `<a class="tech-tile">` + `<span class="tech-icon" style="--icon-url: url('https://cdn.simpleicons.org/<name>'); --icon-color: #HEX;">`.
-- **Without icon:** `<a class="tech-tile tech-tile--noicon">` + `<span class="tech-icon-text">` with a glyph (`{ }`, `▦`, `✦`, `⚠`).
+Edit [`_data/stack.yml`](_data/stack.yml). Use `icon` with a Simple Icons slug and a quoted hex `color`, or supply a `glyph`.
 
 Keep the grid curated — technologies Rishi actually uses, not a logo wall.
 
@@ -283,7 +259,7 @@ Short, present-tense, action-first (not Conventional Commits). E.g. "Add scroll-
 
 ## Things to be careful with
 
-- **Don't reintroduce Font Awesome / Bootstrap** — dropped deliberately (CSS zeroes out leftover `.fa-stack` / `.social-media-list i`).
+- **Don't reintroduce Font Awesome / Bootstrap** — dropped deliberately.
 - **Don't widen the content column** without asking — `$content-width: 640px` is deliberate.
 - **Respect `prefers-reduced-motion`** — wrap new motion in `@media (prefers-reduced-motion: no-preference)`.
 - **All styling goes in `css/main.scss`** — no `_sass/` tree.

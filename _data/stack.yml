@@ -1,0 +1,77 @@
+- name: Python
+  url: https://docs.python.org/3/
+  icon: python
+  color: "#3776AB"
+- name: JavaScript
+  url: https://developer.mozilla.org/en-US/docs/Web/JavaScript
+  icon: javascript
+  color: "#F7DF1E"
+- name: Java
+  url: https://docs.oracle.com/en/java/
+  icon: openjdk
+  color: "#ED8B00"
+- name: SQL
+  url: https://www.postgresql.org/docs/current/sql.html
+  icon: postgresql
+  color: "#4169E1"
+- name: Node.js
+  url: https://nodejs.org/docs/latest/api/
+  icon: nodedotjs
+  color: "#5FA04E"
+- name: PyTorch
+  url: https://pytorch.org/docs/stable/index.html
+  icon: pytorch
+  color: "#EE4C2C"
+- name: Transformers
+  url: https://huggingface.co/docs/transformers
+  title: "Hugging Face Transformers documentation"
+  icon: huggingface
+  color: "#FFD21E"
+- name: scikit-learn
+  url: https://scikit-learn.org/stable/
+  icon: scikitlearn
+  color: "#F7931E"
+- name: pandas
+  url: https://pandas.pydata.org/docs/
+  icon: pandas
+  color: "#E70488"
+- name: NumPy
+  url: https://numpy.org/doc/stable/
+  icon: numpy
+  color: "#4DABCF"
+- name: Render
+  url: https://render.com/docs
+  icon: render
+  color: "#46E3B7"
+- name: Cloudflare
+  url: https://developers.cloudflare.com/
+  icon: cloudflare
+  color: "#F38020"
+- name: GitHub
+  title: "Rishi Jain on GitHub"
+  icon: github
+  color: "#FFFFFF"
+- name: Vercel
+  url: https://vercel.com/docs
+  icon: vercel
+  color: "#FFFFFF"
+- name: Upstash
+  url: https://upstash.com/docs
+  icon: upstash
+  color: "#00E9A3"
+- name: CronJob
+  url: https://en.wikipedia.org/wiki/Cron
+  title: "Cron documentation"
+  glyph: "{ }"
+- name: RAG
+  url: https://en.wikipedia.org/wiki/Retrieval-augmented_generation
+  title: "Retrieval-augmented generation"
+  glyph: "▦"
+- name: LLMs
+  url: https://docs.anthropic.com/
+  title: "LLM integration (Anthropic docs)"
+  glyph: "✦"
+- name: Prompt Injection
+  url: https://genai.owasp.org/llmrisk/llm01-prompt-injection/
+  title: "OWASP: Prompt injection (LLM01)"
+  glyph: "⚠"

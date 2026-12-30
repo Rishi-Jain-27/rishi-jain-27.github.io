@@ -1,5 +1,5 @@
-{% for page in site.pages %}
-	{% if page.title and page.main_nav == true %}
-	<li class="nav-link"><a href="{{ page.url | prepend: site.baseurl }}">{{ page.title }}</a>
-	{% endif %}
+{% for item in site.pages %}
+  {% if item.main_nav and item.title %}
+    <li class="nav-link"><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
+  {% endif %}
 {% endfor %}
