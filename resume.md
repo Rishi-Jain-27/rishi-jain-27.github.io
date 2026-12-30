@@ -14,7 +14,7 @@ main_nav: true
 
 **Woodward Academy**, College Park, GA — *Expected Graduation: May 2027*
 
-**GPA:** 4.94 (Weighted) · **SAT:** 1550 (Superscore)
+**GPA:** 4.89 (Weighted) · **SAT:** 1550 (Superscore)
 
 National Honor Society (Randolph W. Thrower Chapter)
 

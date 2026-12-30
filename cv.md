@@ -14,7 +14,7 @@ College Park, GA\
     *High School Diploma (Expected)*                              *College Park, GA*
     -------------------------------------------------------- ----------------------
 
-  -  GPA: 4.94 (Weighted) $|$ SAT: 1550 (Superscore)
+  -  GPA: 4.89 (Weighted) $|$ SAT: 1550 (Superscore)
 
   -  National Honor Society (Randolph W. Thrower Chapter)
 
